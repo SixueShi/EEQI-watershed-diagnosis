@@ -1,0 +1,7 @@
+﻿indicator,n_zero_crossings,all_zero_crossings_display_units,primary_crossing_for_audit_only,displayed_zero_crossing,interpretation
+C_Sin,1,[290.89376434915505],290.89376434915505,290.89376434915505,descriptive plotted zero crossing; not an ecological threshold
+C_Sto,1,[78.36948338791186],78.36948338791186,78.36948338791186,descriptive plotted zero crossing; not an ecological threshold
+ES_PD,1,[3.959350172302962],3.959350172302962,3.959350172302962,descriptive plotted zero crossing; not an ecological threshold
+PS_AI,1,[99.3033813609856],99.3033813609856,99.3033813609856,descriptive plotted zero crossing; not an ecological threshold
+ES_LPI,1,[4.011417752844914],4.011417752844914,4.011417752844914,descriptive plotted zero crossing; not an ecological threshold
+PS_LPI,1,[17.31686560025061],17.31686560025061,17.31686560025061,descriptive plotted zero crossing; not an ecological threshold

@@ -1,0 +1,34 @@
+{
+  "dataset": "R11_ACCEPTED_FINAL",
+  "input_filename": "EEQI_min_max_byHydroID.csv",
+  "input_sha256": "93d08aa7eff18c0a4330863d68f7cfff0a0153d8c6120d0004ec8cfc5b1edfcd",
+  "script_sha256": "7cad5fe554a1adb14a4761b2d388a3f11cb842d7adbf9ed3598412c03f906b0f",
+  "method": "Exact Fisher-Jenks natural breaks (5 classes)",
+  "k": 5,
+  "n": 187,
+  "unique_values": 187,
+  "bounds": [
+    "-0.5121614359530545",
+    "-0.25838871817589215",
+    "-0.05625275285440568",
+    "0.22835030403505036",
+    "0.5974770353938152",
+    "1.0046543329715323"
+  ],
+  "counts": [
+    53,
+    61,
+    30,
+    22,
+    21
+  ],
+  "total_within_class_SSE": "1.01055136614537255507484775472",
+  "total_SSE": "25.5891408588481962988349410882",
+  "goodness_of_variance_fit": "0.960508585586375997136126475020",
+  "objective": "Minimum unweighted sum of squared deviations within five contiguous classes (one weight per subwatershed)",
+  "tie_policy": "Do not split identical values; when objective ties, use smallest split index for each DP state.",
+  "interval_policy": "[min,b1], (b1,b2], (b2,b3], (b3,b4], (b4,max]",
+  "legend_decimal_places": 4,
+  "legend_note": "Rounded for display only; class assignment uses exact bounds.",
+  "qa": "PASS: unique HydroIDs, finite EEQI, five nonempty classes, count and interval reconciliation"
+}

@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "reference_tables": 13,
+  "max_numeric_abs_difference": 0.0,
+  "panels": [
+    {
+      "module": "ecology",
+      "points": 187,
+      "arrows": 7,
+      "groups": 2,
+      "PC1_percent": 66.12566530591778,
+      "PC2_percent": 17.68739774427317
+    },
+    {
+      "module": "environment",
+      "points": 187,
+      "arrows": 16,
+      "groups": 2,
+      "PC1_percent": 41.482852384118026,
+      "PC2_percent": 20.68516155462185
+    },
+    {
+      "module": "landscape",
+      "points": 748,
+      "arrows": 8,
+      "groups": 4,
+      "PC1_percent": 52.452026514712735,
+      "PC2_percent": 20.30974903576347
+    },
+    {
+      "module": "social_economy",
+      "points": 187,
+      "arrows": 9,
+      "groups": 2,
+      "PC1_percent": 71.00039031390153,
+      "PC2_percent": 10.97602502517299
+    }
+  ],
+  "total_points": 1309,
+  "total_arrows": 40,
+  "total_ellipses": 10,
+  "layout_label_overlap_count": 0,
+  "font": "Liberation Sans",
+  "dpi": 600,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "pandas": "2.2.3",
+  "scipy": "1.17.0",
+  "matplotlib": "3.10.8",
+  "ellipse_method": "Normal data ellipse, sample covariance, sqrt(2*F(0.95,2,n-1)); not a confidence interval for the mean",
+  "pc_direction": "All retained PCs aligned with frozen orientations; PC1/PC2 drawn unchanged"
+}

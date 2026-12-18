@@ -1,0 +1,26 @@
+ECR_context,dominant_diagnostic_profile,n,group_total,percent_within_ECR
+Water-source conservation,Landscape configuration,15,40,37.5
+Water-source conservation,Ecological functioning,4,40,10
+Water-source conservation,Environmental quality,0,40,0
+Water-source conservation,Socioeconomic activity,5,40,12.5
+Water-source conservation,Cross-boundary dominant,16,40,40
+Soil and water conservation,Landscape configuration,15,81,18.51851851851852
+Soil and water conservation,Ecological functioning,58,81,71.60493827160494
+Soil and water conservation,Environmental quality,2,81,2.4691358024691357
+Soil and water conservation,Socioeconomic activity,2,81,2.4691358024691357
+Soil and water conservation,Cross-boundary dominant,4,81,4.938271604938271
+Biodiversity conservation,Landscape configuration,2,26,7.6923076923076925
+Biodiversity conservation,Ecological functioning,21,26,80.76923076923077
+Biodiversity conservation,Environmental quality,0,26,0
+Biodiversity conservation,Socioeconomic activity,0,26,0
+Biodiversity conservation,Cross-boundary dominant,3,26,11.538461538461538
+Windbreak and sand fixation,Landscape configuration,1,15,6.666666666666667
+Windbreak and sand fixation,Ecological functioning,14,15,93.33333333333333
+Windbreak and sand fixation,Environmental quality,0,15,0
+Windbreak and sand fixation,Socioeconomic activity,0,15,0
+Windbreak and sand fixation,Cross-boundary dominant,0,15,0
+Non-ECR,Landscape configuration,3,16,18.75
+Non-ECR,Ecological functioning,13,16,81.25
+Non-ECR,Environmental quality,0,16,0
+Non-ECR,Socioeconomic activity,0,16,0
+Non-ECR,Cross-boundary dominant,0,16,0

@@ -1,0 +1,6 @@
+class_id,lower_bound,upper_bound,n_subwatersheds,classification_method,source_script,legend_label,fill_color_hex,outline_color_hex,lower_bound_inclusive,upper_bound_inclusive
+1,-0.5121614359530545,-0.25838871817589215,53,Exact Fisher-Jenks natural breaks (5 classes),classify_eeqi_jenks.py,"[-0.5122, -0.2584]",#EDF6E7,#A6A6A6,YES,YES
+2,-0.25838871817589215,-0.05625275285440568,61,Exact Fisher-Jenks natural breaks (5 classes),classify_eeqi_jenks.py,"(-0.2584, -0.0563]",#B5E0B5,#A6A6A6,NO,YES
+3,-0.05625275285440568,0.22835030403505036,30,Exact Fisher-Jenks natural breaks (5 classes),classify_eeqi_jenks.py,"(-0.0563, 0.2284]",#74C5C2,#A6A6A6,NO,YES
+4,0.22835030403505036,0.5974770353938152,22,Exact Fisher-Jenks natural breaks (5 classes),classify_eeqi_jenks.py,"(0.2284, 0.5975]",#449FC1,#A6A6A6,NO,YES
+5,0.5974770353938152,1.0046543329715323,21,Exact Fisher-Jenks natural breaks (5 classes),classify_eeqi_jenks.py,"(0.5975, 1.0047]",#076BA9,#A6A6A6,NO,YES

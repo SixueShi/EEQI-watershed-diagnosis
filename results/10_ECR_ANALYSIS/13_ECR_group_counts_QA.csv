@@ -1,0 +1,6 @@
+ECR_context,observed_n,expected_n,match_expected
+Water-source conservation,49,49,TRUE
+Soil and water conservation,81,81,TRUE
+Biodiversity conservation,26,26,TRUE
+Windbreak and sand fixation,15,15,TRUE
+Non-ECR,16,16,TRUE

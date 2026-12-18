@@ -1,0 +1,191 @@
+DisplayID,HydroID,analytical_context,display_context
+1,1,Windbreak and sand fixation,Windbreak and sand fixation
+2,2,Windbreak and sand fixation,Windbreak and sand fixation
+3,3,Non-ECR,Non-ECR
+4,4,Water-source conservation,Non-ECR
+5,5,Non-ECR,Non-ECR
+6,6,Windbreak and sand fixation,Windbreak and sand fixation
+7,7,Non-ECR,Non-ECR
+8,8,Windbreak and sand fixation,Windbreak and sand fixation
+9,9,Soil and water conservation,Soil and water conservation
+10,10,Windbreak and sand fixation,Windbreak and sand fixation
+11,11,Soil and water conservation,Soil and water conservation
+12,12,Windbreak and sand fixation,Windbreak and sand fixation
+13,13,Non-ECR,Non-ECR
+14,14,Non-ECR,Non-ECR
+15,15,Water-source conservation,Water-source conservation
+16,16,Water-source conservation,Water-source conservation
+17,17,Water-source conservation,Water-source conservation
+18,18,Water-source conservation,Water-source conservation
+19,19,Water-source conservation,Water-source conservation
+20,20,Windbreak and sand fixation,Windbreak and sand fixation
+21,21,Windbreak and sand fixation,Windbreak and sand fixation
+22,22,Windbreak and sand fixation,Windbreak and sand fixation
+23,23,Windbreak and sand fixation,Windbreak and sand fixation
+24,24,Windbreak and sand fixation,Windbreak and sand fixation
+25,25,Biodiversity conservation,Biodiversity conservation
+26,26,Windbreak and sand fixation,Windbreak and sand fixation
+27_A_full,27,Windbreak and sand fixation,Windbreak and sand fixation
+27_B_full,27,Windbreak and sand fixation,Soil and water conservation
+28,28,Windbreak and sand fixation,Windbreak and sand fixation
+29,29,Soil and water conservation,Soil and water conservation
+30,30,Non-ECR,Non-ECR
+31,31,Windbreak and sand fixation,Windbreak and sand fixation
+32,32,Soil and water conservation,Soil and water conservation
+33,33,Soil and water conservation,Soil and water conservation
+34,34,Non-ECR,Non-ECR
+35,35,Soil and water conservation,Soil and water conservation
+36,36,Water-source conservation,Water-source conservation
+37,37,Soil and water conservation,Soil and water conservation
+38,38,Soil and water conservation,Soil and water conservation
+39,39,Soil and water conservation,Soil and water conservation
+40,40,Soil and water conservation,Soil and water conservation
+41,41,Water-source conservation,Water-source conservation
+42,42,Soil and water conservation,Soil and water conservation
+43,43,Soil and water conservation,Soil and water conservation
+44,44,Soil and water conservation,Soil and water conservation
+45,45,Water-source conservation,Water-source conservation
+46,46,Water-source conservation,Non-ECR
+47,47,Non-ECR,Non-ECR
+48,48,Water-source conservation,Water-source conservation
+49,49,Water-source conservation,Water-source conservation
+50,50,Water-source conservation,Water-source conservation
+51,51,Water-source conservation,Water-source conservation
+52,52,Water-source conservation,Water-source conservation
+53,53,Water-source conservation,Water-source conservation
+54,54,Water-source conservation,Water-source conservation
+55,55,Water-source conservation,Water-source conservation
+56,56,Biodiversity conservation,Biodiversity conservation
+57,57,Biodiversity conservation,Biodiversity conservation
+58,58,Biodiversity conservation,Biodiversity conservation
+59,59,Soil and water conservation,Soil and water conservation
+60,60,Soil and water conservation,Soil and water conservation
+61,61,Biodiversity conservation,Biodiversity conservation
+62,62,Soil and water conservation,Soil and water conservation
+63,63,Non-ECR,Non-ECR
+64,64,Soil and water conservation,Soil and water conservation
+65,65,Soil and water conservation,Soil and water conservation
+66,66,Soil and water conservation,Soil and water conservation
+67,67,Soil and water conservation,Soil and water conservation
+68,68,Soil and water conservation,Soil and water conservation
+69,69,Soil and water conservation,Soil and water conservation
+70,70,Soil and water conservation,Soil and water conservation
+71,71,Soil and water conservation,Soil and water conservation
+72,72,Soil and water conservation,Soil and water conservation
+73,73,Water-source conservation,Soil and water conservation
+75,75,Soil and water conservation,Soil and water conservation
+76,76,Soil and water conservation,Soil and water conservation
+77,77,Soil and water conservation,Soil and water conservation
+78,78,Non-ECR,Soil and water conservation
+79,79,Soil and water conservation,Soil and water conservation
+80,80,Soil and water conservation,Soil and water conservation
+81,81,Soil and water conservation,Soil and water conservation
+82,82,Water-source conservation,Water-source conservation
+83,83,Soil and water conservation,Soil and water conservation
+84,84,Water-source conservation,Water-source conservation
+85,85,Soil and water conservation,Soil and water conservation
+86,86,Soil and water conservation,Soil and water conservation
+87,87,Water-source conservation,Water-source conservation
+88,88,Water-source conservation,Water-source conservation
+89,89,Water-source conservation,Water-source conservation
+90,90,Water-source conservation,Water-source conservation
+91,91,Water-source conservation,Water-source conservation
+92,92,Water-source conservation,Water-source conservation
+93,93,Water-source conservation,Water-source conservation
+94,94,Soil and water conservation,Soil and water conservation
+95,95,Biodiversity conservation,Biodiversity conservation
+96,96,Biodiversity conservation,Biodiversity conservation
+97,97,Biodiversity conservation,Biodiversity conservation
+98,98,Soil and water conservation,Soil and water conservation
+99,99,Soil and water conservation,Soil and water conservation
+100,100,Soil and water conservation,Soil and water conservation
+101,101,Soil and water conservation,Soil and water conservation
+102,102,Non-ECR,Non-ECR
+103,103,Soil and water conservation,Soil and water conservation
+104,104,Soil and water conservation,Soil and water conservation
+105,105,Soil and water conservation,Soil and water conservation
+106,106,Soil and water conservation,Soil and water conservation
+107,107,Soil and water conservation,Soil and water conservation
+108,108,Soil and water conservation,Soil and water conservation
+109,109,Non-ECR,Non-ECR
+110,110,Soil and water conservation,Soil and water conservation
+111,111,Soil and water conservation,Soil and water conservation
+112_A_full,112,Water-source conservation,Water-source conservation
+112_B_full,112,Water-source conservation,Soil and water conservation
+113,113,Soil and water conservation,Soil and water conservation
+114,114,Water-source conservation,Water-source conservation
+115,115,Non-ECR,Non-ECR
+116,116,Soil and water conservation,Soil and water conservation
+117,117,Water-source conservation,Water-source conservation
+118,118,Water-source conservation,Water-source conservation
+119,119,Water-source conservation,Water-source conservation
+120,120,Water-source conservation,Water-source conservation
+121,121,Water-source conservation,Water-source conservation
+122,122,Water-source conservation,Water-source conservation
+123,123,Water-source conservation,Water-source conservation
+124,124,Water-source conservation,Water-source conservation
+125,125,Biodiversity conservation,Biodiversity conservation
+126,126,Biodiversity conservation,Biodiversity conservation
+127,127,Biodiversity conservation,Biodiversity conservation
+128,128,Biodiversity conservation,Biodiversity conservation
+129,129,Biodiversity conservation,Biodiversity conservation
+130,130,Soil and water conservation,Soil and water conservation
+131,131,Biodiversity conservation,Biodiversity conservation
+132,132,Biodiversity conservation,Soil and water conservation
+133,133,Biodiversity conservation,Biodiversity conservation
+134,134,Biodiversity conservation,Biodiversity conservation
+135,135,Soil and water conservation,Soil and water conservation
+136_A_full,136,Soil and water conservation,Biodiversity conservation
+136_B_full,136,Soil and water conservation,Soil and water conservation
+137,137,Biodiversity conservation,Biodiversity conservation
+138,138,Non-ECR,Non-ECR
+139,139,Soil and water conservation,Soil and water conservation
+140,140,Soil and water conservation,Soil and water conservation
+141,141,Soil and water conservation,Soil and water conservation
+142,142,Soil and water conservation,Soil and water conservation
+143,143,Soil and water conservation,Soil and water conservation
+144,144,Non-ECR,Non-ECR
+145,145,Soil and water conservation,Soil and water conservation
+146,146,Non-ECR,Non-ECR
+147,147,Soil and water conservation,Soil and water conservation
+148,148,Soil and water conservation,Soil and water conservation
+149,149,Soil and water conservation,Non-ECR
+150,150,Soil and water conservation,Soil and water conservation
+151,151,Soil and water conservation,Soil and water conservation
+152,152,Soil and water conservation,Soil and water conservation
+153,153,Soil and water conservation,Soil and water conservation
+154,154,Soil and water conservation,Soil and water conservation
+155,155,Soil and water conservation,Soil and water conservation
+156,156,Soil and water conservation,Soil and water conservation
+157,157,Soil and water conservation,Soil and water conservation
+158,158,Water-source conservation,Water-source conservation
+159,159,Soil and water conservation,Soil and water conservation
+160,160,Soil and water conservation,Soil and water conservation
+161,161,Soil and water conservation,Soil and water conservation
+162,162,Soil and water conservation,Soil and water conservation
+163,163,Soil and water conservation,Soil and water conservation
+164,164,Water-source conservation,Water-source conservation
+165,165,Water-source conservation,Water-source conservation
+166,166,Water-source conservation,Water-source conservation
+167,167,Water-source conservation,Water-source conservation
+168,168,Water-source conservation,Water-source conservation
+169,169,Water-source conservation,Water-source conservation
+170,170,Water-source conservation,Water-source conservation
+171,171,Water-source conservation,Water-source conservation
+172,172,Water-source conservation,Water-source conservation
+173,173,Water-source conservation,Water-source conservation
+174,174,Biodiversity conservation,Biodiversity conservation
+175,175,Biodiversity conservation,Biodiversity conservation
+176,176,Biodiversity conservation,Biodiversity conservation
+177,177,Biodiversity conservation,Biodiversity conservation
+178,178,Biodiversity conservation,Biodiversity conservation
+179,179,Soil and water conservation,Soil and water conservation
+180,180,Biodiversity conservation,Biodiversity conservation
+181,181,Biodiversity conservation,Biodiversity conservation
+182,182,Biodiversity conservation,Biodiversity conservation
+183,183,Soil and water conservation,Soil and water conservation
+185,185,Soil and water conservation,Soil and water conservation
+186,186,Soil and water conservation,Soil and water conservation
+187,187,Soil and water conservation,Soil and water conservation
+188,188,Soil and water conservation,Soil and water conservation
+189,189,Soil and water conservation,Soil and water conservation

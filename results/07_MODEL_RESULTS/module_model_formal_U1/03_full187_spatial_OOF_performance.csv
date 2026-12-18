@@ -1,0 +1,2 @@
+﻿R2,RMSE,MAE,Pearson_r,model,n,feature_count,features,fold_assignment_reused,parameters_reoptimized,fold_rounds
+0.9840960083233132,0.04665090992645518,0.03578053280441211,0.9924144337865693,LNU_full187,187,21,Pat_ESS;Pat_LSS;Pat_PSS;Pat_LanS;Pro_SES;Pro_EcoS;Pro_EnvS;Pat_ESS_lag_Q;Pat_LSS_lag_Q;Pat_PSS_lag_Q;Pat_LanS_lag_Q;Pro_SES_lag_Q;Pro_EcoS_lag_Q;Pro_EnvS_lag_Q;Pat_ESS_lag_U1;Pat_LSS_lag_U1;Pat_PSS_lag_U1;Pat_LanS_lag_U1;Pro_SES_lag_U1;Pro_EcoS_lag_U1;Pro_EnvS_lag_U1,True,False,1:327;2:349;3:367;4:404;5:352

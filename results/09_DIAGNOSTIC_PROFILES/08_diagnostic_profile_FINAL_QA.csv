@@ -1,0 +1,15 @@
+check,value
+HydroID_rows,187
+unique_HydroID,187
+headwaters,97
+nonheadwaters,90
+SHAP_input_rows,3927
+headwater_upstream_rows_excluded,679
+true_dominant_profile_ties,0
+profile_counts_sum,187
+undefined_profiles,9
+cross_boundary_dominant_profiles,23
+max_nonheadwater_context_share_sum_error,2.220446049250313e-16
+headwater_upstream_attribution_defined,NO
+diagnostic_profile_method,Four focal EEQ dimensions + combined cross-boundary signal
+cross_boundary_is_fifth_ecological_dimension,NO

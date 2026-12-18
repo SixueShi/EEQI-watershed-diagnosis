@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "display_count": 190,
+  "analytical_count": 187,
+  "split_HydroIDs": [
+    27,
+    112,
+    136
+  ],
+  "source": "Historical Fig. 8 AB display layer (189 units); replace original HydroID 136 with two accepted display parts. Derived display geometry, not statutory ECR boundaries.",
+  "projection": "WGS_1984_Mercator",
+  "shapefile_fields": [
+    "HydroID",
+    "DisplayID"
+  ],
+  "assignment_fields": [
+    "DisplayID",
+    "HydroID",
+    "analytical_context",
+    "display_context"
+  ],
+  "max_export_symdiff_projected_m2": 0.0,
+  "max_export_relative": 0.0,
+  "max_export_absolute_area_difference_projected_m2": 0.0,
+  "largest_difference_to_analytical_geometry": {
+    "HydroID": 136,
+    "symmetric_difference_projected_m2": 5956.4215008484225,
+    "relative_difference": 1.5039440932873885e-05
+  },
+  "geometry_and_statistics_note": "Display units inherit all scientific values from HydroID. Area comparisons are in the common projected CRS; this is not a geodesic area calculation. Historical display geometry must not be used to recalculate areas, ECR assignment, adjacency or statistics.",
+  "display_context_differs_from_analytical_count": 9,
+  "display_context_differs_units": [
+    "4",
+    "27_B_full",
+    "46",
+    "73",
+    "78",
+    "112_B_full",
+    "132",
+    "136_A_full",
+    "149"
+  ]
+}

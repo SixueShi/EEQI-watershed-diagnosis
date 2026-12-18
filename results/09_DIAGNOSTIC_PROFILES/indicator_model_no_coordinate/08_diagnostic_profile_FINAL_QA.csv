@@ -1,0 +1,18 @@
+check,value
+input_SHAP_file,08_SHAP/indicator_model_no_coordinate/03_no_coordinate_SHAP_long.csv
+HydroID_rows,187
+unique_HydroID,187
+predictor_count,52
+SHAP_input_rows,9724
+headwaters,97
+nonheadwaters,90
+selected_context,local
+EEQ_dimensions,ecological functioning | environmental quality | landscape configuration | socioeconomic activity
+true_dominant_profile_ties,0
+profile_counts_sum,187
+undefined_profiles,0
+diagnostic_profile_method,Four local indicator EEQ dimensions; negative SHAP attribution
+SPATIAL_CONTEXT_INTERFACE_QA,PASS
+EEQ_DIMENSION_QA,PASS
+DIMENSION_COLUMN_INTERFACE_QA,PASS
+INDICATOR_DIAGNOSTIC_PROFILE_BUILD,PASS

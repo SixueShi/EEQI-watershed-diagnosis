@@ -1,0 +1,50 @@
+{
+  "current_U1_matrix_max_abs_diff": 2.220446049250313e-16,
+  "current_matrix_independent_QA_max_abs_diff": 2.220446049250313e-16,
+  "headwater_n": 97,
+  "nonheadwater_n": 90,
+  "ancestor_pairs": 1895,
+  "runtime": {
+    "python": "3.13.5",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3",
+    "xgboost": "3.3.0"
+  },
+  "parameters": {
+    "booster": "gbtree",
+    "objective": "reg:squarederror",
+    "eta": 0.05,
+    "max_depth": 6,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "min_child_weight": 1.0
+  },
+  "fold_rounds": {
+    "1": 327,
+    "2": 349,
+    "3": 367,
+    "4": 404,
+    "5": 352
+  },
+  "final_rounds": 360,
+  "H_km": [
+    98.93233913376841,
+    194.68108962551148,
+    320.6807769010644
+  ],
+  "source_matrix_sha256": "66fe4c78e8ca13673742e71a2ec7dbab74ba0cc97e95c1fcd8f9ef32d2d7b17f",
+  "baseline_OOF_max_abs_diff": 0.09233200922608369,
+  "baseline_SHAP_max_abs_diff": 0.23787281612103428,
+  "all_SHAP_hierarchies_stable": true,
+  "predictive_hierarchy_stable": true,
+  "distance_R2_ranges": {
+    "U2": 0.050496657983851945,
+    "LU2": 0.0005494648875210562,
+    "LNU2": 0.0006819365623565998
+  },
+  "distance_SHAP_upstream_share_range": 0.05696966166699047,
+  "frozen_U1_numerical_match": false,
+  "status": "ACCEPTED_SENSITIVITY_REFERENCE"
+}

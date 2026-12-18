@@ -1,0 +1,45 @@
+module,label,label_type,PC1,PC2
+ecology,Bio,loading,-0.35,-4.02
+ecology,C_Sin,loading,2.76,0.23
+ecology,C_Sto,loading,2.28,0.77
+ecology,HQ,loading,2.58,-0.35
+ecology,SC,loading,1.75,1.7
+ecology,WC,loading,2.25,-1.65
+ecology,WY,loading,2.25,-0.92
+environment,TN,loading,2.8,0.42
+environment,TP,loading,1.65,2.35
+environment,CO,loading,0.75,-3.7
+environment,NO2,loading,3.2,-2.01
+environment,O3,loading,2.62,1.49
+environment,PM10,loading,4.42,-0.81
+environment,SO2,loading,3.85,-0.25
+environment,PM2.5,loading,4.42,-1.37
+environment,As,loading,-0.42,-2.67
+environment,Cd,loading,-1.8,-1.29
+environment,Cr,loading,-0.66,-1.66
+environment,Cu,loading,1.48,-2.89
+environment,Hg,loading,1.4,-2.33
+environment,Ni,loading,-2.36,-0.63
+environment,Pb,loading,-2.2,-2.06
+environment,Zn,loading,-2.18,-2.76
+landscape,AI,loading,2.88,-1.39
+landscape,ED,loading,-1.37,-4.29
+landscape,IJI,loading,0.43,-1.68
+landscape,LPI,loading,3.43,-0.64
+landscape,LSI,loading,1.68,-3.49
+landscape,MESH,loading,3.43,1.25
+landscape,PD,loading,-1.85,-3.02
+landscape,SPLIT,loading,3.55,-0.12
+landscape,Ecological space,group_centroid,-0.11613304934294694,-1.040799050648144
+landscape,Production space,group_centroid,0.8464265110812097,0.01877262342128875
+landscape,Living space,group_centroid,-2.709437308657315,0.3494072019217424
+landscape,Landscape,group_centroid,1.979143846919052,0.6726192253051128
+social_economy,GDP,loading,-3.0,2.02
+social_economy,GDPD,loading,-2.63,-1.4
+social_economy,Pop,loading,-1.5,2.65
+social_economy,Pop_den,loading,-3.1,-0.31
+social_economy,ANL,loading,-2.52,-0.86
+social_economy,BLP,loading,-2.46,-1.97
+social_economy,HNLA,loading,-2.65,0.8
+social_economy,TD,loading,-0.73,-2.35
+social_economy,TNL,loading,-0.32,1.72

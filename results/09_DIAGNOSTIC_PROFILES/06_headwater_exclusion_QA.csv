@@ -1,0 +1,8 @@
+check,value
+n_HydroID,187
+n_headwaters,97
+n_nonheadwaters,90
+headwater_upstream_rows,679
+expected_headwater_upstream_rows,679
+nonheadwater_ineligible_rows,0
+headwater_upstream_interpreted,NO

@@ -1,0 +1,22 @@
+﻿predictor_order,feature,spatial_context,program,included_in_management_interpretation,upstream_representation
+1,Pat_ESS,local,Landscape pattern,True,not_applicable
+2,Pat_LSS,local,Landscape pattern,True,not_applicable
+3,Pat_PSS,local,Landscape pattern,True,not_applicable
+4,Pat_LanS,local,Landscape pattern,True,not_applicable
+5,Pro_SES,local,Social-economic process,True,not_applicable
+6,Pro_EcoS,local,Ecological process,True,not_applicable
+7,Pro_EnvS,local,Environmental process,True,not_applicable
+8,Pat_ESS_lag_Q,neighboring,Cross-boundary context,True,not_applicable
+9,Pat_LSS_lag_Q,neighboring,Cross-boundary context,True,not_applicable
+10,Pat_PSS_lag_Q,neighboring,Cross-boundary context,True,not_applicable
+11,Pat_LanS_lag_Q,neighboring,Cross-boundary context,True,not_applicable
+12,Pro_SES_lag_Q,neighboring,Cross-boundary context,True,not_applicable
+13,Pro_EcoS_lag_Q,neighboring,Cross-boundary context,True,not_applicable
+14,Pro_EnvS_lag_Q,neighboring,Cross-boundary context,True,not_applicable
+15,Pat_ESS_lag_U1,upstream,Cross-boundary context,True,cumulative_incremental_area_weighted
+16,Pat_LSS_lag_U1,upstream,Cross-boundary context,True,cumulative_incremental_area_weighted
+17,Pat_PSS_lag_U1,upstream,Cross-boundary context,True,cumulative_incremental_area_weighted
+18,Pat_LanS_lag_U1,upstream,Cross-boundary context,True,cumulative_incremental_area_weighted
+19,Pro_SES_lag_U1,upstream,Cross-boundary context,True,cumulative_incremental_area_weighted
+20,Pro_EcoS_lag_U1,upstream,Cross-boundary context,True,cumulative_incremental_area_weighted
+21,Pro_EnvS_lag_U1,upstream,Cross-boundary context,True,cumulative_incremental_area_weighted

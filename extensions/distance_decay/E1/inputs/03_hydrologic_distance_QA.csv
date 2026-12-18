@@ -1,0 +1,25 @@
+check,observed,expected,status
+nodes_187,187,187,PASS
+edges_182,182,182,PASS
+directed_acyclic,1,1,PASS
+invalid_downstream_ids,0,0,PASS
+topology_matches_formal_polygon_and_catchment,1,1,PASS
+outlet_continuity,5,5,PASS
+headwater_count,97,97,PASS
+nonheadwater_count,90,90,PASS
+DrainageLine_features,189,189,PASS
+DrainageLine_unique_original_DrainID,189,189,PASS
+DrainageLine_unique_final_DrainID,187,187,PASS
+DrainageLine_internal_reaches_after_contraction,2,2,PASS
+DrainageLine_canonical_outlet_reaches,187,187,PASS
+DrainageLine_directed_acyclic,1,1,PASS
+DrainageLine_length_positive,1,1,PASS
+DrainageLine_length_field_geometry_agreement_m,0.0,0.0,PASS
+ancestor_focal_pair_uniqueness,1,1,PASS
+ancestor_focal_positive_distance,1,1,PASS
+ancestor_focal_distance_finite,1,1,PASS
+distance_units,km,km,PASS
+distance_source_crs,WGS_1984_Mercator,projected metric CRS,PASS
+distance_P25_km,98.93233913376841,reported,PASS
+distance_P50_km,194.68108962551148,reported,PASS
+distance_P75_km,320.6807769010644,reported,PASS

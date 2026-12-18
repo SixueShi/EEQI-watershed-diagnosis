@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+type: software
+message: "Cite the versioned code and processed-data package used for the analysis. See DATA_LICENSE.md for the scope of reuse."
+title: "EEQI analysis for A Spatially Explicit Framework for Diagnosing Watershed Eco-Environmental Constraints Across Focal, Neighborhood, and Upstream Contexts"
+version: "1.1.0"
+authors:
+  - family-names: Shi
+    given-names: Sixue
+  - family-names: Zhang
+    given-names: Tingshuang
+  - family-names: Liu
+    given-names: Ye
+  - family-names: Zong
+    given-names: Min
+  - family-names: Li
+    given-names: Dikang
+  - family-names: Yu
+    given-names: Yang
+  - family-names: Zhang
+    given-names: Zhibin
+  - family-names: Huang
+    given-names: Zhang
+  - family-names: Liu
+    given-names: Long
+  - family-names: Liu
+    given-names: Miao
+abstract: >-
+  Analysis of 187 subwatersheds in the Liaohe watershed using two-stage
+  principal component analysis, spatial cross-validation, model attribution
+  and conservation-context comparisons.
+keywords:
+  - eco-environmental quality
+  - watershed assessment
+  - spatial cross-validation
+  - TreeSHAP

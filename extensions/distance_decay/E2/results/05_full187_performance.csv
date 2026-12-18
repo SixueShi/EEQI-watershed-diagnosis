@@ -1,0 +1,3 @@
+model,n,feature_count,R2,RMSE,MAE,Pearson_r,features
+Old-F,187,21,0.9851188305460685,0.045125869200809444,0.03496546499827058,0.9929659452544803,Pat_ESS;Pat_LSS;Pat_PSS;Pat_LanS;Pro_SES;Pro_EcoS;Pro_EnvS;Pat_ESS_lag_Q;Pat_LSS_lag_Q;Pat_PSS_lag_Q;Pat_LanS_lag_Q;Pro_SES_lag_Q;Pro_EcoS_lag_Q;Pro_EnvS_lag_Q;Pat_ESS_lag_U0;Pat_LSS_lag_U0;Pat_PSS_lag_U0;Pat_LanS_lag_U0;Pro_SES_lag_U0;Pro_EcoS_lag_U0;Pro_EnvS_lag_U0
+New-F,187,21,0.9859628697162837,0.04382745117372373,0.034178906892140905,0.9933533952213398,Pat_ESS;Pat_LSS;Pat_PSS;Pat_LanS;Pro_SES;Pro_EcoS;Pro_EnvS;Pat_ESS_lag_Q;Pat_LSS_lag_Q;Pat_PSS_lag_Q;Pat_LanS_lag_Q;Pro_SES_lag_Q;Pro_EcoS_lag_Q;Pro_EnvS_lag_Q;Pat_ESS_lag_U1;Pat_LSS_lag_U1;Pat_PSS_lag_U1;Pat_LanS_lag_U1;Pro_SES_lag_U1;Pro_EcoS_lag_U1;Pro_EnvS_lag_U1

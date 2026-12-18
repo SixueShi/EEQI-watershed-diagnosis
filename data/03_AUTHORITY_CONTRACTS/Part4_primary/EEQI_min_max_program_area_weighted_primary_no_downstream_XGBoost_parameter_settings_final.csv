@@ -1,0 +1,16 @@
+parameter,value
+booster,gbtree
+objective,reg:squarederror
+eta,0.05
+max_depth,6
+subsample,0.8
+colsample_bytree,0.8
+min_child_weight,1
+nrounds_max,5000
+early_stopping_rounds,50
+validation_fraction,0.2
+final_nrounds,360
+kfold,5
+selected_block_size_m,30000
+block_seed,123
+block_iterations,200

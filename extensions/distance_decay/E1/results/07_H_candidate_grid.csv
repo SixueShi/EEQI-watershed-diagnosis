@@ -1,0 +1,26 @@
+H_km,candidate_role,distance_support_P10_km,distance_support_P90_km,grid_selection_rule,joint_predictive_plateau
+43.04791270404276,P10-P90 log-spaced sensitivity grid,43.04791270404276,468.70359299388736,approximately log-spaced from all-pair hydrologic-distance P10 to P90; not performance-tuned,True
+47.55083957024534,P10-P90 log-spaced sensitivity grid,43.04791270404276,468.70359299388736,approximately log-spaced from all-pair hydrologic-distance P10 to P90; not performance-tuned,True
+52.52478463660481,P10-P90 log-spaced sensitivity grid,43.04791270404276,468.70359299388736,approximately log-spaced from all-pair hydrologic-distance P10 to P90; not performance-tuned,False
+58.019017667314806,P10-P90 log-spaced sensitivity grid,43.04791270404276,468.70359299388736,approximately log-spaced from all-pair hydrologic-distance P10 to P90; not performance-tuned,False
+64.08796217575085,P10-P90 log-spaced sensitivity grid,43.04791270404276,468.70359299388736,approximately log-spaced from all-pair hydrologic-distance P10 to P90; not performance-tuned,False
+70.79173452042626,P10-P90 log-spaced sensitivity grid,43.04791270404276,468.70359299388736,approximately log-spaced from all-pair hydrologic-distance P10 to P90; not performance-tuned,False
+78.19673939182788,P10-P90 log-spaced sensitivity grid,43.04791270404276,468.70359299388736,approximately log-spaced from all-pair hydrologic-distance P10 to P90; not performance-tuned,False
+86.37632758876815,P10-P90 log-spaced sensitivity grid,43.04791270404276,468.70359299388736,approximately log-spaced from all-pair hydrologic-distance P10 to P90; not performance-tuned,True
+95.41152259990402,P10-P90 log-spaced sensitivity grid,43.04791270404276,468.70359299388736,approximately log-spaced from all-pair hydrologic-distance P10 to P90; not performance-tuned,False
+105.39182318762694,P10-P90 log-spaced sensitivity grid,43.04791270404276,468.70359299388736,approximately log-spaced from all-pair hydrologic-distance P10 to P90; not performance-tuned,False
+116.41608992437557,P10-P90 log-spaced sensitivity grid,43.04791270404276,468.70359299388736,approximately log-spaced from all-pair hydrologic-distance P10 to P90; not performance-tuned,False
+128.5935244630192,P10-P90 log-spaced sensitivity grid,43.04791270404276,468.70359299388736,approximately log-spaced from all-pair hydrologic-distance P10 to P90; not performance-tuned,True
+142.0447512415438,P10-P90 log-spaced sensitivity grid,43.04791270404276,468.70359299388736,approximately log-spaced from all-pair hydrologic-distance P10 to P90; not performance-tuned,False
+156.90301233694277,P10-P90 log-spaced sensitivity grid,43.04791270404276,468.70359299388736,approximately log-spaced from all-pair hydrologic-distance P10 to P90; not performance-tuned,False
+173.3154873040225,P10-P90 log-spaced sensitivity grid,43.04791270404276,468.70359299388736,approximately log-spaced from all-pair hydrologic-distance P10 to P90; not performance-tuned,False
+191.4447510728784,P10-P90 log-spaced sensitivity grid,43.04791270404276,468.70359299388736,approximately log-spaced from all-pair hydrologic-distance P10 to P90; not performance-tuned,False
+211.47038434634885,P10-P90 log-spaced sensitivity grid,43.04791270404276,468.70359299388736,approximately log-spaced from all-pair hydrologic-distance P10 to P90; not performance-tuned,True
+233.59075244935175,P10-P90 log-spaced sensitivity grid,43.04791270404276,468.70359299388736,approximately log-spaced from all-pair hydrologic-distance P10 to P90; not performance-tuned,True
+258.0249702506223,P10-P90 log-spaced sensitivity grid,43.04791270404276,468.70359299388736,approximately log-spaced from all-pair hydrologic-distance P10 to P90; not performance-tuned,True
+285.0150726205227,P10-P90 log-spaced sensitivity grid,43.04791270404276,468.70359299388736,approximately log-spaced from all-pair hydrologic-distance P10 to P90; not performance-tuned,True
+314.8284119245467,P10-P90 log-spaced sensitivity grid,43.04791270404276,468.70359299388736,approximately log-spaced from all-pair hydrologic-distance P10 to P90; not performance-tuned,True
+347.7603063010608,P10-P90 log-spaced sensitivity grid,43.04791270404276,468.70359299388736,approximately log-spaced from all-pair hydrologic-distance P10 to P90; not performance-tuned,True
+384.13696495598373,P10-P90 log-spaced sensitivity grid,43.04791270404276,468.70359299388736,approximately log-spaced from all-pair hydrologic-distance P10 to P90; not performance-tuned,True
+424.31871945111806,P10-P90 log-spaced sensitivity grid,43.04791270404276,468.70359299388736,approximately log-spaced from all-pair hydrologic-distance P10 to P90; not performance-tuned,True
+468.70359299388736,P10-P90 log-spaced sensitivity grid,43.04791270404276,468.70359299388736,approximately log-spaced from all-pair hydrologic-distance P10 to P90; not performance-tuned,True

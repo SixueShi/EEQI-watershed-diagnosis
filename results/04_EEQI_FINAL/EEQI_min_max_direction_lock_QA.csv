@@ -1,0 +1,2 @@
+score,anchor,external_reference_used_for_sign,required_relationship,pre_lock_spearman_rho,sign_flipped,post_lock_spearman_rho
+EEQI_min_max,mean of standardized Pro_EcoS and Pro_EnvS,FALSE,non-negative Spearman correlation,0.9404222286655974,FALSE,0.9404222286655974

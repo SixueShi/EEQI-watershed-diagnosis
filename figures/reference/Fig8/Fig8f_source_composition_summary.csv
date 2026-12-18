@@ -1,0 +1,6 @@
+final_conservation_context,n_nonheadwaters,n_with_cross_boundary_signal,median_neighborhood_share,median_upstream_share
+Water-source conservation,19,17,0.1909173420146477,0.8090826579853524
+Soil and water conservation,45,45,0.9138112776223988,0.0861887223776013
+Biodiversity conservation,12,12,0.9620779831537102,0.03792201684628975
+Windbreak and sand fixation,4,4,0.9523653946932051,0.04763460530679475
+Non-ECR,10,10,0.928551277837284,0.071448722162716

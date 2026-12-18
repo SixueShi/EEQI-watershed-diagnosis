@@ -1,0 +1,4 @@
+n,spatial_oof_R2,RMSE,MAE,Pearson_r,phase,model,feature_count,feature_set,fold_rounds,folds_reused,parameters_reoptimized
+90,0.9726338196453914,0.053900940406036706,0.041182771463873405,0.988985369545777,predictor_set_comparison,L,7,Pat_ESS+Pat_LSS+Pat_PSS+Pat_LanS+Pro_SES+Pro_EcoS+Pro_EnvS,1:327;2:349;3:367;4:404;5:352,True,False
+90,0.7572236488307095,0.16054339394603712,0.10552943281609715,0.8741726298732926,predictor_set_comparison,N,7,Pat_ESS_lag_Q+Pat_LSS_lag_Q+Pat_PSS_lag_Q+Pat_LanS_lag_Q+Pro_SES_lag_Q+Pro_EcoS_lag_Q+Pro_EnvS_lag_Q,1:327;2:349;3:367;4:404;5:352,True,False
+90,0.9669772340024726,0.05921012439543819,0.04467951265524271,0.9854851250429368,predictor_set_comparison,LN,14,Pat_ESS+Pat_LSS+Pat_PSS+Pat_LanS+Pro_SES+Pro_EcoS+Pro_EnvS+Pat_ESS_lag_Q+Pat_LSS_lag_Q+Pat_PSS_lag_Q+Pat_LanS_lag_Q+Pro_SES_lag_Q+Pro_EcoS_lag_Q+Pro_EnvS_lag_Q,1:327;2:349;3:367;4:404;5:352,True,False

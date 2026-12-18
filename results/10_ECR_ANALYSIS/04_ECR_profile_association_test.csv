@@ -1,0 +1,2 @@
+analysis,Undefined_included,n,n_ECR_contexts,n_profile_categories,chi_square,df_asymptotic,p_asymptotic,Monte_Carlo_B,p_Monte_Carlo,Cramers_V
+Dominant diagnostic profile by ECR functional context,FALSE,178,5,5,76.23526684735018,16,7.877385144934618e-10,9999,1e-4,0.32721858749020866

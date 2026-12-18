@@ -1,0 +1,2 @@
+n,R2,RMSE,MAE,Pearson_r,Spearman_rho,final_nrounds,full_data_predictor_count,folds_regenerated,protocol
+187,0.977512861926688,0.05547204063629543,0.04368897864026601,0.9890504275170502,0.9703588429818799,295,52,FALSE,D_foldwise_refilter_fold_plus_partition_sizes

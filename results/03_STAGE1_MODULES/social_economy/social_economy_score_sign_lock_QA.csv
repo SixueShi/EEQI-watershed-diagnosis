@@ -1,0 +1,2 @@
+"score","anchor","required_relationship","pre_lock_spearman_rho","sign_flipped","post_lock_spearman_rho"
+"SocioEconomicScore","mean of same-direction preprocessed socioeconomic indicators","negative Spearman correlation",-0.996015914321054,FALSE,-0.996015914321054

@@ -1,0 +1,90 @@
+HydroID,conservation_context,headwater_status,has_upstream_support,n_upstream_ancestors,relative_cross_boundary_share,absolute_cross_boundary_negative_SHAP
+1,Windbreak and sand fixation,Headwater,False,0,0.0522685485099969,0.0082729468704201
+2,Windbreak and sand fixation,Headwater,False,0,0.0873053200813546,0.0207517135422676
+4,Water-source conservation,Headwater,False,0,0.0219387636270595,0.0027796307695098
+7,Non-ECR,Headwater,False,0,0.0825251404346673,0.0160088287229882
+8,Windbreak and sand fixation,Headwater,False,0,0.0760855628436407,0.0177985860500484
+9,Soil and water conservation,Headwater,False,0,0.0301912482088815,0.0051845822308677
+13,Non-ECR,Headwater,False,0,0.0181416035900935,0.0022537051700055
+14,Non-ECR,Headwater,False,0,0.0238509652996856,0.0015857537509873
+15,Water-source conservation,Headwater,False,0,1.0,0.001420522283297
+18,Water-source conservation,Headwater,False,0,0.0,0.0
+19,Water-source conservation,Headwater,False,0,0.0,0.0
+20,Windbreak and sand fixation,Headwater,False,0,0.0887953969061167,0.0091427164152264
+21,Windbreak and sand fixation,Headwater,False,0,0.0866809455361196,0.0112136848729278
+22,Windbreak and sand fixation,Headwater,False,0,0.068687689917968,0.0141160832718014
+24,Windbreak and sand fixation,Headwater,False,0,0.0670266718793921,0.0114185768179595
+25,Biodiversity conservation,Headwater,False,0,0.0683956334982882,0.0115523817148073
+26,Windbreak and sand fixation,Headwater,False,0,0.130042217221864,0.0238854217459447
+27,Windbreak and sand fixation,Headwater,False,0,0.0938977991289151,0.0157246671878965
+28,Windbreak and sand fixation,Headwater,False,0,0.0576603381043335,0.010491881344933
+31,Windbreak and sand fixation,Headwater,False,0,0.0838943125465993,0.0172216710125212
+32,Soil and water conservation,Headwater,False,0,0.0596110025761658,0.0159335695207118
+33,Soil and water conservation,Headwater,False,0,0.0798163980312148,0.0158123412402346
+35,Soil and water conservation,Headwater,False,0,0.0660636860875189,0.0172150773578323
+41,Water-source conservation,Headwater,False,0,0.0280826282367938,0.00087263394379988
+43,Soil and water conservation,Headwater,False,0,0.0354032996465193,0.0104709658480714
+46,Water-source conservation,Headwater,False,0,0.0401367286545008,0.0063361650099977
+49,Water-source conservation,Headwater,False,0,1.0,0.000163518867339
+51,Water-source conservation,Headwater,False,0,1.0,0.0048153435345739
+52,Water-source conservation,Headwater,False,0,0.2192529301522368,0.00091058685211464
+55,Water-source conservation,Headwater,False,0,0.0,0.0
+56,Biodiversity conservation,Headwater,False,0,0.0761626333204991,0.0163409761153161
+57,Biodiversity conservation,Headwater,False,0,0.1148896643469827,0.0234250930952839
+58,Biodiversity conservation,Headwater,False,0,0.0764956339054548,0.0197963634273037
+60,Soil and water conservation,Headwater,False,0,0.0647526904695138,0.0161547214374877
+61,Biodiversity conservation,Headwater,False,0,0.3392293980337593,0.0245775724761187
+62,Soil and water conservation,Headwater,False,0,0.0609243428755937,0.0209043287904932
+64,Soil and water conservation,Headwater,False,0,0.0606195289471633,0.0218506267992779
+65,Soil and water conservation,Headwater,False,0,0.0631696242461114,0.0230289727769559
+67,Soil and water conservation,Headwater,False,0,0.0531136221480256,0.0121714902343228
+69,Soil and water conservation,Headwater,False,0,0.0684342753339019,0.018033199768979
+73,Water-source conservation,Headwater,False,0,0.0635753334506974,0.0177293073793407
+78,Non-ECR,Headwater,False,0,0.0792431760882008,0.0284326209803111
+79,Soil and water conservation,Headwater,False,0,0.079806842349854,0.0276612375164404
+82,Water-source conservation,Headwater,False,0,0.0913057748575647,0.0236910899329813
+84,Water-source conservation,Headwater,False,0,0.0026847842281054,0.00011547169560799
+86,Soil and water conservation,Headwater,False,0,0.0366967151545222,0.0053594527416862
+89,Water-source conservation,Headwater,False,0,0.6943289094778858,0.0025674046191852
+92,Water-source conservation,Headwater,False,0,0.0,0.0
+94,Soil and water conservation,Headwater,False,0,0.0850241974267567,0.0207493694324511
+96,Biodiversity conservation,Headwater,False,0,0.0857916630781972,0.0158404371177311
+97,Biodiversity conservation,Headwater,False,0,0.2021106286185083,0.0218763707089237
+99,Soil and water conservation,Headwater,False,0,0.0642803596793068,0.0188034645252628
+102,Non-ECR,Headwater,False,0,0.0791254835309523,0.0210161351133137
+105,Soil and water conservation,Headwater,False,0,0.1158238477376625,0.0484476723941042
+107,Soil and water conservation,Headwater,False,0,0.0656511865784193,0.0172935553127899
+108,Soil and water conservation,Headwater,False,0,0.0738337238420094,0.0193434710381552
+110,Soil and water conservation,Headwater,False,0,0.0831375105337647,0.0315927246410865
+111,Soil and water conservation,Headwater,False,0,0.1100585746706025,0.0559491232270374
+113,Soil and water conservation,Headwater,False,0,0.0791308274907615,0.0291318761301226
+114,Water-source conservation,Headwater,False,0,0.1949528440264315,0.0112695178140711
+116,Soil and water conservation,Headwater,False,0,0.0328041464299832,0.0036262531066313
+118,Water-source conservation,Headwater,False,0,0.1104749252606505,0.0091478345566429
+121,Water-source conservation,Headwater,False,0,0.0769269817491422,0.00258982158266
+122,Water-source conservation,Headwater,False,0,1.0,0.0052064842311665
+125,Biodiversity conservation,Headwater,False,0,0.0091802084504438,0.0016995017649605
+126,Biodiversity conservation,Headwater,False,0,0.0475390420618221,0.0063499179668724
+129,Biodiversity conservation,Headwater,False,0,0.069502997726468,0.0090381187619641
+132,Biodiversity conservation,Headwater,False,0,0.0915786006879308,0.0272980220033786
+143,Soil and water conservation,Headwater,False,0,0.0782756349875296,0.0221634988993173
+146,Non-ECR,Headwater,False,0,0.0763100526061362,0.0342041495023294
+148,Soil and water conservation,Headwater,False,0,0.0360111092074915,0.0060374670429155
+150,Soil and water conservation,Headwater,False,0,0.0676028449172617,0.0212301936953735
+151,Soil and water conservation,Headwater,False,0,0.0778240433998899,0.0281097103725187
+155,Soil and water conservation,Headwater,False,0,0.215312347822712,0.026565073232632
+156,Soil and water conservation,Headwater,False,0,0.1356769899101901,0.00082731136353685
+157,Soil and water conservation,Headwater,False,0,1.0,0.00037950777914375
+161,Soil and water conservation,Headwater,False,0,1.0,0.0013551347656175
+162,Soil and water conservation,Headwater,False,0,0.0,0.0
+163,Soil and water conservation,Headwater,False,0,0.0,0.0
+170,Water-source conservation,Headwater,False,0,1.0,0.00063580251298844
+171,Water-source conservation,Headwater,False,0,0.0,0.0
+173,Water-source conservation,Headwater,False,0,1.0,6.288601434789598e-05
+175,Biodiversity conservation,Headwater,False,0,0.0671110688887304,0.0264395904014236
+179,Soil and water conservation,Headwater,False,0,0.0802901306459231,0.0245347122545353
+180,Biodiversity conservation,Headwater,False,0,0.0855896111689862,0.0283371220575645
+181,Biodiversity conservation,Headwater,False,0,0.0819071305043586,0.029520843992941
+186,Soil and water conservation,Headwater,False,0,0.0712895424248024,0.0208067642524838
+188,Soil and water conservation,Headwater,False,0,0.2395867063090488,0.0033870687475427
+189,Soil and water conservation,Headwater,False,0,0.0,0.0

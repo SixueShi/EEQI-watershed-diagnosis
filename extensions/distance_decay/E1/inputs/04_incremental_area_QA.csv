@@ -1,0 +1,10 @@
+check,observed,expected,status
+final_incremental_area_unique_HydroID,187.0,187,PASS
+final_incremental_area_positive,1.0,1,PASS
+each_ancestor_counted_once_per_focal,1.0,1,PASS
+focal_excluded_from_ancestor_weights,1.0,1,PASS
+nonheadwater_n,90.0,90,PASS
+headwater_structural_NA_U1,1.0,1,PASS
+nonheadwater_complete_U1,1.0,1,PASS
+formal_U0_reconstruction_max_abs_diff,4.39870362356487e-13,<=1e-10,PASS
+formal_U0_structural_NA_mismatch_cells,0.0,0,PASS

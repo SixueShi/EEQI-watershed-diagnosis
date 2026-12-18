@@ -1,0 +1,10 @@
+HydroID,conservation_context,headwater_status,has_upstream_support,n_upstream_ancestors,relative_cross_boundary_share,absolute_cross_boundary_negative_SHAP,total_negative_attribution
+54,Water-source conservation,Headwater,False,0,,0.0,0.0
+87,Water-source conservation,Headwater,False,0,,0.0,0.0
+88,Water-source conservation,Non-headwater,True,2,,0.0,0.0
+93,Water-source conservation,Headwater,False,0,,0.0,0.0
+123,Water-source conservation,Headwater,False,0,,0.0,0.0
+124,Water-source conservation,Headwater,False,0,,0.0,0.0
+164,Water-source conservation,Headwater,False,0,,0.0,0.0
+168,Water-source conservation,Headwater,False,0,,0.0,0.0
+172,Water-source conservation,Headwater,False,0,,0.0,0.0
