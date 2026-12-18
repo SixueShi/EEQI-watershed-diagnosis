@@ -1,5 +1,5 @@
 """Prepare Figure 8 only from accepted final result files; never alter inputs."""
-import argparse, csv, hashlib, json, sqlite3, shutil
+import argparse, hashlib, json
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -20,18 +20,13 @@ def bools(s):
     return a.isin(["true","1"])
 def near(x,y,desc):
     np.testing.assert_allclose(x,y,rtol=0,atol=1e-12,equal_nan=True,err_msg=desc)
-def attrs(path):
-    with sqlite3.connect(path.resolve().as_uri()+"?mode=ro",uri=True) as c:
-        t=c.execute("select table_name from gpkg_contents where data_type='features'").fetchone()[0]
-        require(t.replace("_","").isalnum(),"Unexpected geopackage table")
-        return pd.read_sql_query(f'SELECT HydroID, final_conservation_context, display_context_v43, display_unit_id_v43 FROM "{t}"',c)
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument("--reference",required=True,type=Path); p.add_argument("--geometry-dir",type=Path); p.add_argument("--out",required=True,type=Path)
+    p.add_argument("--reference",required=True,type=Path); p.add_argument("--out",required=True,type=Path)
     a=p.parse_args(); out=a.out.resolve()
     require(not out.exists(),"Output must be a new directory")
     require(a.reference.resolve()!=out and a.reference.resolve() not in out.parents,"Output outside release")
-    out.mkdir(parents=True); inp=out/"inputs"; inp.mkdir(); geom=out/"geometry"; geom.mkdir()
+    out.mkdir(parents=True); inp=out/"inputs"; inp.mkdir()
     root=a.reference.resolve()
     require(root!=out and root not in out.parents,"Output outside release")
     if True:
@@ -113,20 +108,7 @@ def main():
         comp.append(dict(final_conservation_context=c,n_nonheadwaters=len(x),n_with_cross_boundary_signal=len(y),median_neighborhood_share=y.neighborhood_share.median(),median_upstream_share=y.upstream_share.median()))
     pd.DataFrame(stats).to_csv(inp/"Fig8f_context_summary.csv",index=False)
     pd.DataFrame(comp).to_csv(inp/"Fig8f_source_composition_summary.csv",index=False)
-    if a.geometry_dir is not None:
-        contract=pd.read_csv(root/"figures/contracts/Fig8_external_geometry.csv")
-        for r in contract.itertuples(index=False):
-            src=a.geometry_dir/r.file
-            require(src.is_file() and src.stat().st_size==r.size and file_sha(src)==r.sha256,"External geometry mismatch: "+r.file)
-            shutil.copy2(src,geom/r.file)
-        contract.to_csv(inp/"geometry_provenance.csv",index=False)
-        g=attrs(geom/"Fig8_AB_display_units_V43.gpkg")
-        require(len(g)==189 and set(g.HydroID)==IDS and g.display_unit_id_v43.is_unique and g.groupby("HydroID").final_conservation_context.nunique().eq(1).all(),"Historical geometry scope mismatch")
-        check=g.drop_duplicates("HydroID").merge(d,on="HydroID",suffixes=("_old","_new"),validate="1:1")
-        require(check.final_conservation_context_old.eq(check.final_conservation_context_new).all(),"Formal ECR assignment changed, old geometry unsafe")
-        h=attrs(geom/"HydroID136_display_full_partition_V44_1.gpkg")
-        require(len(h)==2 and h.HydroID.eq(136).all() and h.final_conservation_context.eq(d.loc[d.HydroID==136,"ECR_context"].iloc[0]).all(),"H136 partition contract mismatch")
-    result=dict(status="PASS_NUMERICAL_PREPARATION",release_manifest_sha256=file_sha(root/"MANIFEST.csv"),geometry_verified=a.geometry_dir is not None,formal=187,display_units_planned=190,headwater=97,headwater_plot=89,nonheadwater=90,nonheadwater_plot=89,nonheadwater_relative_valid=89,nonheadwater_absolute_valid=90,source_composition_valid=88,indicator_groups=order,height_order=horder,absolute_max=float(d.cross_boundary_negative.max()),plot_render="PENDING")
+    result=dict(status="PASS_NUMERICAL_PREPARATION",release_manifest_sha256=file_sha(root/"MANIFEST.csv"),formal=187,display_units_planned=190,headwater=97,headwater_plot=89,nonheadwater=90,nonheadwater_plot=89,nonheadwater_relative_valid=89,nonheadwater_absolute_valid=90,source_composition_valid=88,indicator_groups=order,height_order=horder,absolute_max=float(d.cross_boundary_negative.max()),plot_render="PENDING")
     (out/"PREPARATION_QA.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(result,indent=2))
 if __name__=="__main__": main()

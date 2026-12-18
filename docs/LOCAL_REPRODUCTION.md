@@ -1,6 +1,6 @@
 # Local reproduction assessment — 18 December 2026
 
-Scientific reference: final reference analysis (v1.1.0). This record describes the R16.1 Windows assessment. R16.2 retains those scientific inputs/results, changes the public Fig. 8 rendering method, and excludes pre-rendered figure images.
+Scientific reference: final reference analysis (v1.1.0). This record describes the R16.1 Windows assessment. R16.2 retains those scientific inputs/results, changes the public Fig. 8 rendering method, and excludes pre-rendered figure images. R16.3 adds the Fig. 4b renderer; R16.4 completes its legend and updates Fig. 8 rendering. Both retain these scientific inputs/results and computational workflows unchanged.
 
 ## Runtime and results
 

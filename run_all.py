@@ -13,7 +13,7 @@ def check_assets():
             raise ValueError("Figure asset integrity failure: "+row["path"])
     print(f"PASS figure asset byte integrity: {len(entries)} files")
 def main():
-    parser=argparse.ArgumentParser(description=__doc__,epilog="Use MODE --help for the existing reproduce/figures arguments. Figures read the validated frozen results, not unreviewed refits.")
+    parser=argparse.ArgumentParser(description=__doc__,epilog="Use MODE --help for the reproduce/figures arguments. Figures read the validated frozen results, not unreviewed refits. The figures option --render 4 draws only Fig. 4b with its legend; --render 8 draws manuscript-style 3-D maps by default.")
     parser.add_argument("mode",choices=["verify","reproduce","sensitivity","figures"])
     # Only parse the mode here; let each subcommand handle its own --help.
     if len(sys.argv)>1 and sys.argv[1] in ("verify","reproduce","sensitivity","figures"):

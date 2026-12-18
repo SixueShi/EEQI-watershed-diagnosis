@@ -1,7 +1,10 @@
 # -*- coding: utf-8 -*-
-"""R12C final Fig. 8; derived from verified historical V49.7.13 geometry renderer.
-All quantitative fields are joined anew by HydroID from the approved reference.
+"""Reproduce Fig. 8 from the public 190-unit cartographic SHP and CSV inputs.
+
+Reuses the original depth-aware 3-D renderer and accepted six-panel assembly.
+All quantitative fields are joined by HydroID from 187 analytical records.
 Four platform heights encode mean EEQI rank only; not to scale.
+No raw land-use/ECR layers, additional geometry, or image caches are required.
 """
 
 from __future__ import annotations
@@ -12,9 +15,85 @@ import os
 import warnings
 from datetime import datetime
 from pathlib import Path
+import argparse
+import csv
+import hashlib
+import json
+import subprocess
+import sys
 
-import geopandas as gpd
+for _key in list(os.environ):
+    if _key.startswith("FIG8_"):
+        del os.environ[_key]
+
+# Run from a fresh directory outside the release. The check-only route can
+# execute numerical preparation even without the optional GIS dependencies.
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--release-root", type=Path, default=Path(__file__).resolve().parents[2],
+                    help="Root of the extracted public EEQI release")
+parser.add_argument("--out", type=Path, required=True,
+                    help="New output directory outside the release")
+parser.add_argument("--inputs", type=Path, help="Reuse verified prepared tables from the unified launcher")
+parser.add_argument("--check-only", action="store_true",
+                    help="Verify inputs and regenerate Fig. 8 source tables only")
+args = parser.parse_args()
+ROOT, OUTPUT = args.release_root.resolve(), args.out.resolve()
+if not ROOT.is_dir() or OUTPUT.exists() or ROOT == OUTPUT or ROOT in OUTPUT.parents:
+    raise ValueError("Use an existing release and a new output directory outside it")
+CODE = ROOT / "figures/code"
+sys.path.insert(0, str(CODE))
+# Ensure all inputs belong to the validated original public package.
+subprocess.run([sys.executable, "-B", str(ROOT / "run.py"), "verify"],
+               cwd=ROOT, check=True)
+OUTPUT.mkdir(parents=True)
+if args.inputs is None:
+    subprocess.run([sys.executable, "-B", str(CODE / "prepare_fig8.py"),
+                    "--reference", str(ROOT), "--out", str(OUTPUT / "prepared")],
+                   cwd=ROOT, check=True)
+    INPUT_DIR = OUTPUT / "prepared/inputs"
+else:
+    INPUT_DIR = args.inputs.resolve()
+import pandas as pd
+reference_tables = sorted((ROOT / "figures/reference/Fig8").glob("*.csv"))
+if len(reference_tables) != 13:
+    raise RuntimeError("Expected 13 reference tables")
+for reference in reference_tables:
+    pd.testing.assert_frame_equal(pd.read_csv(INPUT_DIR / reference.name),
+                                  pd.read_csv(reference),
+                                  check_exact=False, rtol=0, atol=1e-10)
+print("PASS Fig. 8: all 13 prepared tables match the reference")
+# Independently check all 190 assignments before any geometry rendering.
+assignment_file = ROOT / "figures/assets/Fig8_display_190/display_assignment_190.csv"
+with assignment_file.open(encoding="utf-8-sig", newline="") as f:
+    assignment_rows = list(csv.DictReader(f))
+with (INPUT_DIR / "Fig8_formal_187.csv").open(encoding="utf-8-sig", newline="") as f:
+    formal_rows = list(csv.DictReader(f))
+from collections import Counter
+formal_context = {int(r["HydroID"]): r["final_conservation_context"] for r in formal_rows}
+n_by_id = Counter(int(r["HydroID"]) for r in assignment_rows)
+if not (len(formal_rows) == len(formal_context) == 187
+        and len(assignment_rows) == len({r["DisplayID"] for r in assignment_rows}) == 190
+        and set(n_by_id) == set(formal_context)
+        and {h:n for h,n in n_by_id.items() if n != 1} == {27:2,112:2,136:2}
+        and all(r["analytical_context"] == formal_context[int(r["HydroID"])] for r in assignment_rows)
+        and all(r["display_context"] in set(formal_context.values()) for r in assignment_rows)):
+    raise RuntimeError("Public display assignment is inconsistent with formal 187-record data")
+input_qa = {"status":"PASS_PUBLIC_INPUTS", "display_units":190,
+            "analytical_subwatersheds":187, "split_HydroIDs":[27,112,136],
+            "display_context_differences":sum(r["display_context"] != r["analytical_context"] for r in assignment_rows),
+            "scientific_changes":"none"}
+(OUTPUT / "INPUT_QA.json").write_text(json.dumps(input_qa, indent=2), encoding="utf-8")
+print(json.dumps(input_qa, indent=2), flush=True)
+if args.check_only:
+    raise SystemExit(0)
+
+try:
+    import geopandas as gpd
+    from shapely import make_valid
+except ImportError as exc:
+    raise SystemExit("Fig. 8 3-D rendering requires GeoPandas and Shapely 2. Install figures/requirements_gis.txt in the active Python environment. No flat-map fallback is applied.") from exc
 import matplotlib as mpl
+mpl.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -36,19 +115,17 @@ warnings.filterwarnings("ignore")
 # =============================================================================
 # 1. PATHS
 # =============================================================================
-INPUT_DIR = Path(os.environ["FIG8_INPUT_DIR"])
-GEOM_DIR = Path(os.environ["FIG8_GEOM_DIR"])
-V43_GPKG = GEOM_DIR / "Fig8_AB_display_units_V43.gpkg"
-RIVER_GPKG = GEOM_DIR / "rivers.shp"
-H136_PARTITION_GPKG = GEOM_DIR / "HydroID136_display_full_partition_V44_1.gpkg"
+GEOM_DIR = ROOT / "figures/assets/Fig8_display_190"
+PUBLIC_DISPLAY_SHP = GEOM_DIR / "display_units_190.shp"
+RIVER_SHP = ROOT / "figures/assets/Fig8_geometry/rivers.shp"
 INDICATOR_ROOT = INPUT_DIR
-OUT_DIR = Path(os.environ["FIG8_OUT_DIR"])
+OUT_DIR = OUTPUT / "renderer_qa"
 OUT_DIR.mkdir(parents=True, exist_ok=False)
 
 
-DPI = int(os.environ.get("FIG8_DPI", "500"))
-COMPOSITOR_DPI = int(os.environ.get("FIG8_COMPOSITOR_DPI", "420"))
-RENDER_SIMPLIFY_M = float(os.environ.get("FIG8_RENDER_SIMPLIFY_M", "120"))
+DPI = 500
+COMPOSITOR_DPI = 420
+RENDER_SIMPLIFY_M = 120.0
 SAVE_VECTOR = os.environ.get("FIG8_SAVE_VECTOR", "1").strip().lower() not in {"0", "false", "no"}
 STEP1_ONLY = os.environ.get("FIG8_STEP1_ONLY", "0").strip().lower() not in {"0", "false", "no"}
 
@@ -717,7 +794,7 @@ def detect_river_identity(rivers):
     )
 
     print("\n=== RIVER SOURCE AUDIT ===")
-    print("RIVER_SOURCE =", RIVER_GPKG)
+    print("RIVER_SOURCE =", RIVER_SHP)
     print("columns =", list(rivers.columns))
     if len(audit_df):
         print(audit_df.head(20).to_string(index=False))
@@ -1866,10 +1943,28 @@ def draw_panel_f(ax, gdf_formal):
 # =============================================================================
 # 8. LOAD / AUDIT
 # =============================================================================
-print("Reading display layer:", V43_GPKG)
-gdf_display = read_vector(V43_GPKG)
-print("Reading rivers:", RIVER_GPKG)
-rivers = read_vector(RIVER_GPKG)
+print("Reading display layer:", PUBLIC_DISPLAY_SHP, flush=True)
+gdf_display = read_vector(PUBLIC_DISPLAY_SHP)
+assignments = pd.read_csv(assignment_file, dtype={"DisplayID": str})
+if set(gdf_display.columns) != {"HydroID","DisplayID","geometry"}:
+    raise RuntimeError("Unexpected public display geometry attributes")
+gdf_display["HydroID"] = gdf_display["HydroID"].astype(int)
+gdf_display["DisplayID"] = gdf_display["DisplayID"].astype(str)
+if not (len(gdf_display)==190 and gdf_display.DisplayID.is_unique
+        and set(zip(gdf_display.DisplayID,gdf_display.HydroID)) ==
+            set(zip(assignments.DisplayID,assignments.HydroID))
+        and gdf_display.crs is not None and gdf_display.crs.is_projected
+        and gdf_display.geometry.is_valid.all() and not gdf_display.geometry.is_empty.any()):
+    raise RuntimeError("Public display geometry/assignment contract mismatch")
+gdf_display = gdf_display.merge(assignments,on=["DisplayID","HydroID"],validate="1:1")
+gdf_display = gdf_display.rename(columns={"DisplayID":DISPLAY_UNIT_COL,
+                "display_context":DISPLAY_CONTEXT_COL,"analytical_context":FORMAL_CONTEXT_COL})
+# Preserve original renderer record order: the 136 split parts were appended.
+gdf_display["_display_order_tail"] = gdf_display.HydroID.eq(136)
+gdf_display = gdf_display.sort_values(["_display_order_tail",HYDRO_COL,DISPLAY_UNIT_COL],
+                                     kind="stable").drop(columns="_display_order_tail").reset_index(drop=True)
+print("Reading rivers:", RIVER_SHP)
+rivers = read_vector(RIVER_SHP)
 if rivers.crs != gdf_display.crs:
     rivers = rivers.to_crs(gdf_display.crs)
 
@@ -1890,7 +1985,7 @@ chk=old_context.merge(new_formal[[HYDRO_COL,FORMAL_CONTEXT_COL]],on=HYDRO_COL,su
 if len(chk)!=187 or not chk[FORMAL_CONTEXT_COL+"_old"].eq(chk[FORMAL_CONTEXT_COL+"_new"]).all():
     raise RuntimeError("Formal context mismatch")
 gdf_display=gdf_display[[HYDRO_COL,DISPLAY_CONTEXT_COL,DISPLAY_UNIT_COL,"geometry"]].merge(new_formal,on=HYDRO_COL,how="left",validate="m:1")
-if len(gdf_display)!=189 or gdf_display[FORMAL_CONTEXT_COL].isna().any():
+if len(gdf_display)!=190 or gdf_display[FORMAL_CONTEXT_COL].isna().any():
     raise RuntimeError("Display join failure")
 
 
@@ -1915,22 +2010,10 @@ print(HEIGHT_AUDIT.to_string(index=False))
 print("NON_ECR_USED_FOR_HEIGHT_CALCULATION = NO")
 
 
-# H136 partition is part of the accepted cartographic contract, not optional.
-h136=read_vector(H136_PARTITION_GPKG)
-parent=gdf_display[gdf_display[HYDRO_COL]==136]
-if len(parent)!=1 or len(h136)!=2 or h136.crs!=gdf_display.crs:
-    raise RuntimeError("H136 partition mismatch")
-rows=[]
-for _,p in h136.iterrows():
-    nr=parent.iloc[0].copy()
-    nr["geometry"]=p.geometry
-    nr[DISPLAY_UNIT_COL]=p[DISPLAY_UNIT_COL]
-    nr[DISPLAY_CONTEXT_COL]=p[DISPLAY_CONTEXT_COL]
-    rows.append(nr)
-gdf_display=gpd.GeoDataFrame(pd.concat([gdf_display[gdf_display[HYDRO_COL]!=136],gpd.GeoDataFrame(rows,geometry="geometry",crs=gdf_display.crs)],ignore_index=True),geometry="geometry",crs=gdf_display.crs)
+# The approved public SHP already contains the historical 136 split parts;
+# do not recreate, infer, or re-partition those geometries.
 if len(gdf_display)!=190 or gdf_display[HYDRO_COL].nunique()!=187 or gdf_display[DISPLAY_UNIT_COL].duplicated().any():
     raise RuntimeError("Display partition reconciliation failed")
-
 
 gdf_display, host_qa = assign_non_ecr_height_hosts(gdf_display)
 gdf_display["_z_scientific"] = gdf_display["_height_context"].map(CONTEXT_Z).astype(float)
@@ -1979,365 +2062,52 @@ img_a = render_composite_panel(render, rivers_render, plateaus, original_plateau
 img_b = render_composite_panel(render, rivers_render, plateaus, original_plateaus, original_basin_outer, EXPLODE_OFFSETS, "c")
 img_c = render_composite_panel(render, rivers_render, plateaus, original_plateaus, original_basin_outer, EXPLODE_OFFSETS, "b")
 
-
-def save_occlusion_debug_strip(layer_name, filename, alpha_mask=False):
-    """Save displayed a/b/c debug layers in the same order as the figure."""
-    panel_order = ("a", "c", "b")
-    tiles = []
-    for panel in panel_order:
-        arr = OCCLUSION_DEBUG_LAYERS[panel][layer_name]
-        if alpha_mask:
-            alpha = arr[..., 3]
-            arr = np.stack([alpha, alpha, alpha, np.full_like(alpha, 255)], axis=-1)
-        else:
-            base = Image.new("RGBA", (arr.shape[1], arr.shape[0]), (255, 255, 255, 255))
-            arr = np.asarray(Image.alpha_composite(base, Image.fromarray(arr, mode="RGBA")))
-        tiles.append(Image.fromarray(arr, mode="RGBA"))
-    width = sum(tile.width for tile in tiles)
-    height = max(tile.height for tile in tiles)
-    strip = Image.new("RGBA", (width, height), (255, 255, 255, 255))
-    xpos = 0
-    for tile in tiles:
-        strip.alpha_composite(tile, (xpos, 0))
-        xpos += tile.width
-    strip.convert("RGB").save(OUT_DIR / filename)
-
-
-save_occlusion_debug_strip("walls", "structure_only.png")
-save_occlusion_debug_strip("composite", "depth_composited_scientific.png")
-save_occlusion_debug_strip("walls", "depth_mask_debug.png", alpha_mask=True)
-
 # =============================================================================
-# 9b. TASK 3 STEP 1 — SPATIAL PANELS ONLY
+# 10. ACCEPTED SIX-PANEL COMPOSITION / OUTPUT AUDIT
 # =============================================================================
-# This preview is deliberately isolated from the lower statistical panels. It
-# uses the same rendered a/b/c images, camera, geometry, and depth-aware
-# visibility as the final figure, so the Step 1 gate cannot alter d/e/f.
-step1_fig = plt.figure(figsize=(20.0, 6.2))
-step1_grid = step1_fig.add_gridspec(1, 3, wspace=0.018)
-step1_axes = [step1_fig.add_subplot(step1_grid[0, i]) for i in range(3)]
-# Panel b is drawn last/highest only to keep its outside callout text visible
-# across neighbouring axes. This does NOT alter any map extent or scaling.
-step1_axes[0].set_zorder(1)
-step1_axes[2].set_zorder(1)
-step1_axes[1].set_zorder(5)
-for ax, image, title, label in zip(
-    step1_axes,
-    (img_a, img_b, img_c),
-    ("Dominant negative constraint class", "Dominant negative constraint indicator", "Absolute cross-boundary negative SHAP"),
-    ("a", "b", "c"),
-):
-    show_spatial_panel(ax, image, title, label, crop_pad=22)
-# All four module callouts are shown on panel b only; text may spill into
-# neighbouring whitespace without changing any spatial-panel scaling.
-add_map_labels(step1_axes[1],crop_pad=22)
-step1_png = OUT_DIR / "Fig8_TASK3_step1_abc_only_preview.png"
-step1_pdf = OUT_DIR / "Fig8_TASK3_step1_abc_only_preview.pdf"
-step1_fig.savefig(step1_png, dpi=DPI, bbox_inches="tight")
-step1_fig.savefig(step1_pdf, dpi=DPI, bbox_inches="tight")
-plt.close(step1_fig)
-pd.DataFrame(CALLOUT_QA).to_csv(OUT_DIR/"callout_anchor_QA.csv",index=False)
-if STEP1_ONLY:
-    raise SystemExit(0)
-
-
-
-# =============================================================================
-# 10. FINAL FIGURE — V49.7.1 publication layout polish
-# =============================================================================
-fig = plt.figure(figsize=FIGSIZE)
-
-# Six-band layout: maps, dedicated navigation, legends, separator gap, bottom
-# title band, and bottom plots. This prevents typography from competing with
-# legends or statistics.
-outer = fig.add_gridspec(
-    6, 1,
-    height_ratios=[1.84, 0.16, 0.78, 0.14, 0.34, 1.02],
-    hspace=0.10,
-)
-
-# -----------------------------------------------------------------------------
-# Top row: three spatial panels
-# a -> d, b -> e, c -> f
-# -----------------------------------------------------------------------------
-top = outer[0, 0].subgridspec(1, 3, wspace=0.008)
-ax_a = fig.add_subplot(top[0, 0])
-ax_b = fig.add_subplot(top[0, 1])
-ax_c = fig.add_subplot(top[0, 2])
-
-# Draw panel b above a/c so its non-clipped annotation text can occupy the
-# neighbouring white space and remain visible. Axes geometry itself is unchanged.
-ax_a.set_zorder(1)
-ax_c.set_zorder(1)
-ax_b.set_zorder(5)
-
-show_spatial_panel(
-    ax_a, img_a,
-    "Dominant negative constraint class", "a",
-    crop_pad=TOP_MAP_CROP_PAD,
-)
-show_spatial_panel(
-    ax_b, img_b,
-    "Dominant negative constraint indicator", "b",
-    crop_pad=TOP_MAP_CROP_PAD,
-)
-show_spatial_panel(
-    ax_c, img_c,
-    "Absolute cross-boundary negative SHAP", "c",
-    crop_pad=TOP_MAP_CROP_PAD,
-)
-
-# V49.7.9: all four ECR module labels are anchored to panel b.
-# Their text boxes can extend into neighbouring a/c whitespace (clip_on=False)
-# so the thematic map remains unobstructed.  a-c raster scaling is unchanged.
-add_map_labels(ax_b)
-
-# Navigation group sits outside the map body, in the panel-a column only.
-nav_grid = outer[1, 0].subgridspec(1, 3, wspace=0.008)
-ax_nav_a = fig.add_subplot(nav_grid[0, 0])
-ax_nav_b = fig.add_subplot(nav_grid[0, 1])
-ax_nav_c = fig.add_subplot(nav_grid[0, 2])
-draw_navigation_group(ax_nav_a)
-ax_nav_b.axis("off")
-ax_nav_c.axis("off")
-
-# -----------------------------------------------------------------------------
-# Shared legend band.  Each column now corresponds to the spatial panel above:
-# (a) constraint class; (b) indicator + ECR context; (c) rivers + SHAP colourbar.
-# -----------------------------------------------------------------------------
-leg_grid = outer[2, 0].subgridspec(
-    2, 3,
-    height_ratios=[0.54, 0.46],
-    width_ratios=[1.08, 1.66, 0.88],
-    hspace=0.085,
-    wspace=0.070,
-)
-
-ax_leg_cls = fig.add_subplot(leg_grid[0, 0])
-ax_leg_ind = fig.add_subplot(leg_grid[0, 1])
-ax_leg_ctx = fig.add_subplot(leg_grid[1, 1])
-ax_leg_riv = fig.add_subplot(leg_grid[0, 2])
-ax_leg_cb  = fig.add_subplot(leg_grid[1, 2])
-
-for _ax in [ax_leg_cls, ax_leg_ctx, ax_leg_riv, ax_leg_ind, ax_leg_cb]:
-    _ax.axis("off")
-
-# ----- a / d legend: dominant negative constraint class -----
-constraint_handles = [
-    Patch(
-        facecolor=CONSTRAINT_COLORS[k],
-        edgecolor="#555555",
-        lw=0.30,
-        label=CONSTRAINT_DISPLAY[k],
-    )
-    for k in CONSTRAINT_ORDER
-]
-leg1 = ax_leg_cls.legend(
-    handles=constraint_handles,
-    loc="center left",
-    bbox_to_anchor=(0.00, 0.62),
-    ncol=2,
-    frameon=False,
-    title="Dominant negative constraint class",
-    title_fontsize=LEGEND_TITLE_FONTSIZE,
-    fontsize=LEGEND_FONTSIZE,
-    columnspacing=0.88,
-    handlelength=1.02,
-    handletextpad=0.38,
-    borderaxespad=0.0,
-    labelspacing=0.52,
-)
-leg1._legend_box.align = "left"
-ax_leg_cls.add_artist(leg1)
-
-# ----- common structural legend -----
-ctx_handles = []
-for c in STRUCTURE_ORDER:
-    ctx_handles.append(
-        Patch(
-            facecolor=context_legend_face(c),
-            edgecolor=context_boundary_color(c),
-            lw=1.15 if c == "Non-ECR" else 1.25,
-            label=c.replace("Water-source","Water source"),
-        )
-    )
-leg2 = ax_leg_ctx.legend(
-    handles=ctx_handles,
-    loc="center left",
-    bbox_to_anchor=(0.01, 0.63),
-    ncol=3,
-    frameon=False,
-    title="Ecological Conservation Redline (ECR) context",
-    title_fontsize=LEGEND_TITLE_FONTSIZE,
-    fontsize=LEGEND_FONTSIZE,
-    columnspacing=0.78,
-    handlelength=1.00,
-    handletextpad=0.36,
-    borderaxespad=0.0,
-    labelspacing=0.42,
-)
-leg2._legend_box.align = "left"
-ax_leg_ctx.add_artist(leg2)
-
-# ----- common river legend -----
-river_handles = [
-    Line2D([0], [0], color=RIVER_COLORS[k], lw=1.90, label=k)
-    for k in RIVER_ORDER
-]
-leg3 = ax_leg_riv.legend(
-    handles=river_handles,
-    loc="center left",
-    bbox_to_anchor=(0.01, 0.60),
-    ncol=2,
-    frameon=False,
-    title="Major rivers",
-    title_fontsize=LEGEND_TITLE_FONTSIZE,
-    fontsize=LEGEND_FONTSIZE,
-    columnspacing=0.82,
-    handlelength=1.30,
-    handletextpad=0.40,
-    borderaxespad=0.0,
-    labelspacing=0.42,
-)
-leg3._legend_box.align = "left"
-ax_leg_riv.add_artist(leg3)
-
-# ----- b / e legend: dominant negative constraint indicator -----
-indicator_handles = [
-    Patch(
-        facecolor=INDICATOR_COLORS[k],
-        edgecolor="#FFFFFF",
-        lw=0.45,
-        label=k,
-    )
-    for k in INDICATOR_ORDER
-]
-leg4 = ax_leg_ind.legend(
-    handles=indicator_handles,
-    loc="center left",
-    bbox_to_anchor=(0.13, 0.62),
-    ncol=5,
-    frameon=False,
-    title="Dominant negative constraint indicator",
-    title_fontsize=LEGEND_TITLE_FONTSIZE,
-    fontsize=LEGEND_FONTSIZE,
-    columnspacing=0.78,
-    handlelength=1.02,
-    handletextpad=0.40,
-    borderaxespad=0.0,
-    labelspacing=0.48,
-)
-leg4._legend_box.align = "left"
-ax_leg_ind.add_artist(leg4)
-
-# ----- c / f colour bar: absolute cross-boundary negative SHAP -----
-# Keep the label ABOVE the bar so it cannot collide with the panel-f title.
-cbax = ax_leg_cb.inset_axes([0.03, 0.27, 0.95, 0.46])
-sm = mpl.cm.ScalarMappable(
-    norm=Normalize(CB_VMIN, CB_VMAX),
-    cmap=CB_CMAP,
-)
-sm.set_array([])
-cb = fig.colorbar(sm, cax=cbax, orientation="horizontal")
-cb.ax.xaxis.set_label_position("top")
-cb.set_label(
-    "Absolute cross-boundary negative SHAP",
-    fontsize=COLORBAR_LABEL_FONTSIZE,
-    labelpad=3,
-)
-cb.ax.tick_params(labelsize=COLORBAR_TICK_FONTSIZE, pad=1)
-cb.outline.set_linewidth(0.75)
-
-# One continuous separator between the spatial/legend block and statistics.
-# Drawing it on all five legend axes gives a visually continuous rule without
-# adding a new absolute-position axes.
-for _ax in [ax_leg_cls, ax_leg_ctx, ax_leg_riv, ax_leg_ind, ax_leg_cb]:
-    _ax.plot(
-        [0.0, 1.0], [0.015, 0.015],
-        transform=_ax.transAxes,
-        color="#8A8A8A",
-        lw=0.62,
-        clip_on=False,
-    )
-
-# -----------------------------------------------------------------------------
-# Bottom title band and three statistics aligned directly below a/b/c
-# -----------------------------------------------------------------------------
-title_band = outer[4, 0].subgridspec(1, 3, wspace=0.16)
-title_axes = [fig.add_subplot(title_band[0, i]) for i in range(3)]
-for axis in title_axes:
-    axis.axis("off")
-title_specs = [
-    (
-        title_axes[0], "d",
-        "Constraint profiles across ECR functional contexts\nand Non-ECR subwatersheds",
-        -0.080,
-    ),
-    (
-        title_axes[1], "e",
-        "Indicator profiles across ECR functional contexts\nand Non-ECR subwatersheds",
-        0.055,
-    ),
-    (
-        title_axes[2], "f",
-        "Relative vs absolute cross-boundary constraints",
-        0.000,
-    ),
-]
-for axis, label, title, xpos in title_specs:
-    axis.text(
-        xpos, 0.15, f"({label})  {title}",
-        transform=axis.transAxes,
-        ha="left", va="bottom",
-        fontsize=PANEL_TITLE_FONTSIZE,
-        fontweight="bold",
-        linespacing=1.02,
-        clip_on=False,
-    )
-bot = outer[5, 0].subgridspec(
-    1, 3,
-    width_ratios=[1.0, 1.0, 1.0],
-    wspace=0.14,
-)
-ax_d = fig.add_subplot(bot[0, 0])
-ax_e = fig.add_subplot(bot[0, 1])
-ax_f = fig.add_subplot(bot[0, 2])
-
-draw_panel_c(ax_d, gdf_formal)  # constraint profiles: corresponds to panel a
-draw_panel_e(ax_e, gdf_formal)  # indicator profiles: corresponds to panel b
-draw_panel_f(ax_f, gdf_formal)  # cross-boundary diagnostics: corresponds to panel c
-
-# =============================================================================
-# 11. SAVE + QA
-# =============================================================================
-PNG_OUT = OUT_DIR / "Fig8_final.png"
-PDF_OUT = OUT_DIR / "Fig8_final.pdf"
-SVG_OUT = OUT_DIR / "Fig8_final.svg"
+# The accepted assembly uses the cropped original camera images and numeric
+# rank markers rather than the historical outside-text callouts.
+from assemble_fig8 import build, extract_maps
+for ctx, desired in [
+    ("Windbreak and sand fixation", (0.350, 0.735)),
+    ("Biodiversity conservation", (0.245, 0.430)),
+    ("Water-source conservation", (0.745, 0.595)),
+    ("Soil and water conservation", (0.630, 0.255)),
+]:
+    visible_callout_target(ctx, desired, TOP_MAP_CROP_PAD)
+anchors = pd.DataFrame(CALLOUT_QA)
+if len(anchors)!=4 or set(anchors.context)!=set(ECR_ORDER):
+    raise RuntimeError("Invalid visible rank-marker anchors")
+maps = {k:crop_panel_rgba(im,pad=TOP_MAP_CROP_PAD)
+        for k,im in zip(("a","b","c"),(img_a,img_b,img_c))}
+if len({im.shape for im in maps.values()}) != 1:
+    raise RuntimeError("Three maps must share the original common crop dimensions")
+fig, qa = build(maps, anchors, INPUT_DIR)
+for ext in ("png","pdf","svg"):
+    fig.savefig(OUTPUT/f"Fig8_final_LAYOUT.{ext}",dpi=500)
+plt.close(fig)
+# The final SVG must preserve every visible raster pixel of the new maps.
+saved_maps = extract_maps(OUTPUT/"Fig8_final_LAYOUT.svg")
+for k in maps:
+    orig, saved = maps[k], saved_maps[k]
+    if (orig.shape!=saved.shape or not np.array_equal(orig[...,3],saved[...,3])
+        or not np.array_equal(orig[orig[...,3]>0], saved[saved[...,3]>0])):
+        raise ValueError("Exported map differs from the regenerated map: "+k)
 HEIGHT_AUDIT.to_csv(OUT_DIR/"height_QA.csv",index=False)
 host_qa.to_csv(OUT_DIR/"nonECR_height_host_QA.csv",index=False)
 EXPLODE_PAIR_QA.assign(**EXPLODE_SUMMARY).to_csv(OUT_DIR/"adaptive_clearance_QA.csv",index=False)
-pd.DataFrame(CALLOUT_QA).to_csv(OUT_DIR/"callout_anchor_QA.csv",index=False)
-# Verify counts actually used by plotted bars against the prepared CSVs.
+anchors.to_csv(OUT_DIR/"callout_anchor_QA.csv",index=False)
 actual_d=pd.crosstab(gdf_formal[FORMAL_CONTEXT_COL],gdf_formal[CONSTRAINT_COL]).reindex(index=CD_ORDER,columns=CONSTRAINT_ORDER,fill_value=0)
 actual_e=pd.crosstab(gdf_formal[FORMAL_CONTEXT_COL],gdf_formal[INDICATOR_GROUP_COL]).reindex(index=CD_ORDER,columns=INDICATOR_ORDER,fill_value=0)
 for actual,file in [(actual_d,"Fig8d_constraint_counts.csv"),(actual_e,"Fig8e_indicator_counts.csv")]:
     expected=pd.read_csv(INPUT_DIR/file,index_col=0)
-    if not np.array_equal(actual.to_numpy(),expected.to_numpy()) or list(actual.index)!=list(expected.index) or list(actual.columns)!=list(expected.columns):
-        raise RuntimeError(f"Plotted composition differs from {file}")
-actual_d.to_csv(OUT_DIR/"rendered_d_counts.csv"); actual_e.to_csv(OUT_DIR/"rendered_e_counts.csv")
-fig.savefig(PNG_OUT,dpi=DPI,bbox_inches="tight")
-if SAVE_VECTOR:
-    fig.savefig(PDF_OUT,bbox_inches="tight")
-    fig.savefig(SVG_OUT,bbox_inches="tight")
-plt.close(fig)
-nh,hw,summary,source,counts=load_fig8f_scope_data()
-import json
-qa=dict(status="RENDER_COMPLETE_VISUAL_REVIEW_REQUIRED",n_display=len(gdf_display),n_formal=len(gdf_formal),
-        n_nonheadwater_universe=sum(counts.values()),n_nonheadwater_plot=len(nh),n_headwater_plot=len(hw),
-        n_source_composition=int(source.n_with_cross_boundary_signal.sum()),plot_jitter=False,
-        context_heights=CONTEXT_Z,indicator_groups=INDICATOR_ORDER,cartography="rank_only_not_to_scale",
-        visual_review="PENDING",matplotlib=mpl.__version__,geopandas=gpd.__version__)
-(OUT_DIR/"RENDER_QA.json").write_text(json.dumps(qa,indent=2)+"\n",encoding="utf-8")
-print(json.dumps(qa,indent=2))
-
-
+    pd.testing.assert_frame_equal(actual,expected,check_names=False)
+qa.update(display_units=190,analytical_subwatersheds=187,
+          geometry_source="public SHP and public display-assignment CSV",
+          geometry_changes="no new input geometry; runtime cartographic transforms only",
+          context_heights=CONTEXT_Z,geopandas=gpd.__version__,
+          generated_map_pixels_preserved=True,rendered_from_input_geometry=True,
+          visual_review="PENDING")
+(OUTPUT/"LAYOUT_QA.json").write_text(json.dumps(qa,indent=2)+"\n",encoding="utf-8")
+print(json.dumps(qa,indent=2),flush=True)
+print("PASS Fig. 8 3-D rendering and numerical/layout checks. Review the resulting figure.")

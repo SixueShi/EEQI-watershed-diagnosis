@@ -1,5 +1,5 @@
-"""R12C FIX1: layout-only assembly from the authenticated R12C SVG.
-Requires pandas, numpy, matplotlib, Pillow. No GIS, R or model training.
+"""Assemble the six Fig. 8 panels from generated maps and frozen statistical tables.
+Requires pandas, numpy, matplotlib and Pillow.
 """
 from __future__ import annotations
 import argparse, base64, csv, hashlib, io, json, sys
@@ -66,33 +66,6 @@ def extract_maps(svg):
         raise RuntimeError("Unequal spatial map crop dimensions; inspect source SVG")
     return maps
 
-def map_checks(maps,source):
-    a=pd.read_csv(source/"figures"/"callout_anchor_QA.csv").query("crop_pad == 12").copy()
-    if len(a)!=4 or set(a.context)!=set(p.ECR_ORDER):
-        raise RuntimeError("Anchor scope changed")
-    # All four anchors share the same original cropped map pixel origin.
-    h,w=maps["b"].shape[:2]
-    ox=a.pixel_x+0.5-a.x_fraction*w
-    oy=a.pixel_y+0.5-(1-a.y_fraction)*h
-    if np.ptp(ox)>1e-6 or np.ptp(oy)>1e-6 or abs(ox.mean()-round(ox.mean()))>1e-6 or abs(oy.mean()-round(oy.mean()))>1e-6:
-        raise RuntimeError("SVG indicator map dimensions inconsistent with all accepted anchors")
-    out={}
-    for key,img in maps.items():
-        raw=source/"figures"/RAW_NAMES[key]
-        if raw.is_file():
-            with Image.open(raw) as im:
-                cropped=p.crop_panel_rgba(np.asarray(im.convert("RGBA")),pad=12)
-            if cropped.shape!=img.shape or not np.array_equal(cropped[...,3],img[...,3]):
-                raise RuntimeError(f"SVG map / archived raw map alpha or dimensions differ: {key}")
-            mask=img[...,3]>0
-            if not np.array_equal(cropped[mask],img[mask]):
-                raise RuntimeError(f"SVG map / archived raw map visible pixels differ: {key}")
-            out[key]={"raw_name":raw.name,"raw_sha256":sha(raw),
-                      "raw_crop_visible_equals_svg":True,"raw_crop_equals_svg":bool(np.array_equal(cropped,img))}
-        else:
-            out[key]={"raw_name":RAW_NAMES[key],"raw_crop_equals_svg":"not available; accepted SVG authenticated"}
-        out[key].update(width=img.shape[1],height=img.shape[0],rgba_sha256=hashlib.sha256(img.tobytes()).hexdigest())
-    return a,out
 
 def style():
     fonts={f.name for f in mpl.font_manager.fontManager.ttflist}

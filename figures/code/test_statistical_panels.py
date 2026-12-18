@@ -1,5 +1,5 @@
 """Independent smoke test of renderer's non-geospatial functions; no fabricated geometry."""
-import argparse, ast, os
+import argparse
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -11,18 +11,10 @@ p=argparse.ArgumentParser()
 p.add_argument("--inputs",required=True,type=Path)
 p.add_argument("--out",required=True,type=Path)
 a=p.parse_args()
-src=Path(__file__).with_name("draw_fig8_final.py").read_text(encoding="utf-8")
-# Evaluate unchanged function and non-GIS style definitions before LOAD / AUDIT.
-# Geo interfaces are not used in this test. Remove only their imports; no renderer
-# function is replaced or stubbed.
-prefix=src.split('# 8. LOAD / AUDIT')[0]
-tree=ast.parse(prefix)
-tree.body=[n for n in tree.body if not (isinstance(n,ast.Import) and any(k.name=="geopandas" for k in n.names)) and not (isinstance(n,ast.ImportFrom) and (n.module or "").startswith("shapely"))]
-os.environ["FIG8_INPUT_DIR"]=str(a.inputs.resolve())
-os.environ["FIG8_GEOM_DIR"]=str(a.out.resolve()/"unused_geometry")
-os.environ["FIG8_OUT_DIR"]=str(a.out.resolve())
-ns={}
-exec(compile(tree,"draw_fig8_final_subset","exec"),ns)
+import fig8_statistical_panels as panels
+panels.INPUT_DIR = a.inputs.resolve()
+a.out.mkdir(parents=True, exist_ok=False)
+ns = vars(panels)
 d=pd.read_csv(a.inputs/"Fig8_formal_187.csv")
 ind,_=ns["load_indicator_source"](a.inputs)
 g=d.merge(ind,on="HydroID",validate="1:1")

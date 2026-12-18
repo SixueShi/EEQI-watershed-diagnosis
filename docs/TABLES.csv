@@ -54,8 +54,6 @@ extensions/distance_decay/shared/ancestor_pairs_distance.csv,1895,5,focal_HydroI
 figures/assets/Fig8_display_190/display_assignment_190.csv,190,4,DisplayID|HydroID|analytical_context|display_context
 figures/contracts/Fig4_master_187.csv,187,6,HydroID|drainage_system|elevation_m|forest_cover_pct|cropland_cover_pct|builtup_cover_pct
 figures/contracts/Fig5_6_geometry.csv,2,3,file|sha256|bytes
-figures/contracts/Fig8_callout_anchor_QA.csv,8,9,context|HydroID|display_unit|crop_pad|x_fraction|y_fraction|pixel_x|pixel_y|camera_depth
-figures/contracts/Fig8_external_geometry.csv,7,4,source|file|sha256|size
 figures/reference/Fig3/Fig3a_stage2_loadings.csv,7,4,module|PC1_loading|PC2_loading|dimension
 figures/reference/Fig3/Fig3a_stage2_scores.csv,187,5,HydroID|EEQI|drainage_system|PC1|PC2
 figures/reference/Fig3/Fig3a_stage2_variance.csv,7,3,PC|explained_variance_percent|cumulative_variance_percent
